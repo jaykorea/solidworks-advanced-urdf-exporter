@@ -2,17 +2,25 @@
 
 **A SOLIDWORKS Add-in for turning CAD designs into URDF robot models.**
 
-`v2.1.2` · `Windows x64` · `English / Korean`
+`v2.1.4` · `Windows x64` · `English / Korean`
 
 Assign Parts and Assemblies to Links, review Joints, Axes, Mass and Inertia, then export URDF and Mesh files. Based on the open-source SOLIDWORKS URDF Exporter, this version improves configuration recovery, physical property calculations, STL save validation and usability.
+
+[Download the 2.1.4 installer](https://github.com/jaykorea/solidworks-advanced-urdf-exporter/raw/refs/heads/main/COCELO_URDF_Setup.exe) · [SHA-256](COCELO_URDF_Setup.exe.sha256)
+
+## What changed in 2.1.4
+
+- Suppressed children of a selected Subassembly stay suppressed and no longer block Mass and Inertia calculations.
+- Loaded hidden components still contribute to Mass. If a hidden component is unloaded or its status cannot be verified, the exporter stops to avoid partial results.
+- If a component assigned directly to a Link is suppressed, review the Link selection before exporting.
 
 ## Features
 
 | Feature | Description |
 |---|---|
 | Link / Joint configuration | Assign CAD Parts and Subassemblies; define Parent / Child relationships |
-| Axis / Coordinate System | CAD references or numeric XYZ in the Joint frame; supported DOF inference and automatic Origin +Z alignment |
-| Mass / Inertia | Read CAD Mass overrides; calculate and review Center of Mass and Inertia |
+| Axis / Coordinate System | Use XYZ starts at local +Z, editable in Preview; automatic inference from supported CAD DOFs or a unique active Concentric Mate Axis |
+| Mass / Inertia | Respect CAD Mass overrides, exclude suppressed children and review Center of Mass and Inertia |
 | CSV configuration | Save and load Link structures and parameters; merge values into an existing configuration |
 | Preview | Edit Joint and Link properties; inspect unassigned Parts and their Mass |
 | URDF / Mesh export | Export URDF alone or with Meshes; validate STL save results |
@@ -31,9 +39,15 @@ After creating a new Link structure from CSV, assign CAD Parts manually. Robotic
 | Runtime | .NET Framework 4.8 or later |
 | Installation | Administrator permission for Add-in registration |
 
-SOLIDWORKS 2026 and later require separate runtime validation. Automatic Joint inference is available when CAD returns supported DOFs.
+SOLIDWORKS 2026 and later require separate runtime validation. If CAD cannot identify a supported DOF, an explicit Joint Type and a unique active Parent-Child Concentric Mate can supply the Axis for top-level components.
 
 ## Install and use
+
+To verify your download, run the following command in PowerShell from the download folder and compare the result with the [published SHA-256](COCELO_URDF_Setup.exe.sha256).
+
+```powershell
+Get-FileHash .\COCELO_URDF_Setup.exe -Algorithm SHA256
+```
 
 1. Close SOLIDWORKS and run **COCELO_URDF_Setup.exe**.
 2. Choose **English / Korean** and confirm the SOLIDWORKS installation folder.
@@ -51,4 +65,4 @@ Logs and Mass reports are stored in `%USERPROFILE%\cocelo_urdf_logs`.
 
 ## License
 
-Based on the MIT-licensed [ros/solidworks_urdf_exporter](https://github.com/ros/solidworks_urdf_exporter). Original copyright and license notices are retained in [LICENSE](LICENSE); dependency notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Based on the MIT-licensed [ros/solidworks_urdf_exporter](https://github.com/ros/solidworks_urdf_exporter). The installer includes the original copyright and license in `LICENSE` and dependency notices in `THIRD_PARTY_NOTICES.md`.
