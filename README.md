@@ -2,17 +2,15 @@
 
 **A SOLIDWORKS Add-in for turning CAD designs into URDF robot models.**
 
-`v2.1.4` · `Windows x64` · `English / Korean`
+`v2.1.5` · `Windows x64` · `English / Korean`
 
 Assign Parts and Assemblies to Links, review Joints, Axes, Mass and Inertia, then export URDF and Mesh files. Based on the open-source SOLIDWORKS URDF Exporter, this version improves configuration recovery, physical property calculations, STL save validation and usability.
 
-[Download the 2.1.4 installer](https://github.com/jaykorea/solidworks-advanced-urdf-exporter/raw/refs/heads/main/COCELO_URDF_Setup.exe)
+[Download the 2.1.5 installer](https://github.com/jaykorea/solidworks-advanced-urdf-exporter/raw/refs/heads/main/COCELO_URDF_Setup.exe)
 
-## What changed in 2.1.4
+## What changed in 2.1.5
 
-- Suppressed children of a selected Subassembly stay suppressed and no longer block Mass and Inertia calculations.
-- Loaded hidden components still contribute to Mass. If a hidden component is unloaded or its status cannot be verified, the exporter stops to avoid partial results.
-- If a component assigned directly to a Link is suppressed, review the Link selection before exporting.
+The English and Korean guides now open in a light COCELO blue theme. A shorter quick start walks you through your first export. Expand individual troubleshooting topics for help with Axis, Mass or Mesh issues.
 
 ## Features
 
