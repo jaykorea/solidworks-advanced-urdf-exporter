@@ -6,7 +6,7 @@
 
 Assign Parts and Assemblies to Links, review Joints, Axes, Mass and Inertia, then export URDF and Mesh files. Based on the open-source SOLIDWORKS URDF Exporter, this version improves configuration recovery, physical property calculations, STL save validation and usability.
 
-[Download the 2.1.4 installer](https://github.com/jaykorea/solidworks-advanced-urdf-exporter/raw/refs/heads/main/COCELO_URDF_Setup.exe) · [SHA-256](COCELO_URDF_Setup.exe.sha256)
+[Download the 2.1.4 installer](https://github.com/jaykorea/solidworks-advanced-urdf-exporter/raw/refs/heads/main/COCELO_URDF_Setup.exe)
 
 ## What changed in 2.1.4
 
@@ -42,12 +42,6 @@ After creating a new Link structure from CSV, assign CAD Parts manually. Robotic
 SOLIDWORKS 2026 and later require separate runtime validation. If CAD cannot identify a supported DOF, an explicit Joint Type and a unique active Parent-Child Concentric Mate can supply the Axis for top-level components.
 
 ## Install and use
-
-To verify your download, run the following command in PowerShell from the download folder and compare the result with the [published SHA-256](COCELO_URDF_Setup.exe.sha256).
-
-```powershell
-Get-FileHash .\COCELO_URDF_Setup.exe -Algorithm SHA256
-```
 
 1. Close SOLIDWORKS and run **COCELO_URDF_Setup.exe**.
 2. Choose **English / Korean** and confirm the SOLIDWORKS installation folder.
